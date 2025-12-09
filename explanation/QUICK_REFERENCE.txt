@@ -1,0 +1,129 @@
+═══════════════════════════════════════════════════════════════
+  QUICK REFERENCE GUIDE
+═══════════════════════════════════════════════════════════════
+
+ESSENTIAL INFORMATION AT A GLANCE:
+───────────────────────────────────────────────────────────────
+
+WHAT IS THIS?
+───────────────────────────────────────────────────────────────
+A Fitness Web Application that provides:
+- Personalized workout plans
+- Exercise library
+- Nutrition recommendations (Indian meals)
+- AI chatbot for fitness advice
+- Weather widget
+
+───────────────────────────────────────────────────────────────
+
+HOW TO RUN (3 STEPS):
+───────────────────────────────────────────────────────────────
+
+1. Setup (First Time):
+   → Double-click: activate_venv.bat
+
+2. Start Backend:
+   → Double-click: start_backend.bat
+   → Keep window open!
+
+3. Start Frontend:
+   → Double-click: start_frontend.bat
+   → Keep window open!
+   → Browser opens at http://localhost:3000
+
+───────────────────────────────────────────────────────────────
+
+TECHNOLOGIES USED:
+───────────────────────────────────────────────────────────────
+
+Frontend:
+  - React (UI framework)
+  - TypeScript (type-safe JavaScript)
+  - Material-UI (design components)
+
+Backend:
+  - Python (programming language)
+  - FastAPI (web framework)
+  - JWT (authentication)
+
+Data Storage:
+  - JSON files (simple file-based)
+
+───────────────────────────────────────────────────────────────
+
+KEY FILES:
+───────────────────────────────────────────────────────────────
+
+Backend:
+  backend/main.py       → Main server file
+  backend/auth.py       → Authentication
+
+Frontend:
+  frontend/src/App.tsx  → Main app component
+  frontend/src/components/ → All pages/components
+
+───────────────────────────────────────────────────────────────
+
+IMPORTANT COMMANDS:
+───────────────────────────────────────────────────────────────
+
+Backend:
+  venv\Scripts\activate.bat
+  python run_server.py
+
+Frontend:
+  cd frontend
+  npm install
+  npm start
+
+───────────────────────────────────────────────────────────────
+
+URLS:
+───────────────────────────────────────────────────────────────
+
+Frontend:  http://localhost:3000
+Backend:   http://localhost:8000
+API Docs:  http://localhost:8000/docs
+
+───────────────────────────────────────────────────────────────
+
+DATA FILES (Created automatically):
+───────────────────────────────────────────────────────────────
+
+users.json    → User accounts
+profiles.json → User profiles
+
+───────────────────────────────────────────────────────────────
+
+TROUBLESHOOTING:
+───────────────────────────────────────────────────────────────
+
+Backend won't start?
+  → Check virtual environment is activated
+  → Install dependencies: pip install -r backend/requirements.txt
+
+Frontend won't start?
+  → Install dependencies: npm install
+
+"Failed to load exercises" error?
+  → Make sure backend is running
+  → Check: http://localhost:8000/docs
+
+───────────────────────────────────────────────────────────────
+
+FOR MORE DETAILS:
+───────────────────────────────────────────────────────────────
+
+See other files in this explanation/ folder:
+  - 00_START_HERE.txt → Overview
+  - 01_WHAT_IS_THIS_PROJECT.txt → Project details
+  - 02_TECHNOLOGIES_USED.txt → Technologies explained
+  - 03_PROJECT_STRUCTURE.txt → File structure
+  - 04_HOW_TO_RUN.txt → Complete setup guide
+  - 05_FRONTEND_EXPLANATION.txt → Frontend details
+  - 06_BACKEND_EXPLANATION.txt → Backend details
+  - 07_DATABASE_AND_MODELING.txt → Data storage
+  - 08_BEGINNER_FAQ.txt → Common questions
+
+═══════════════════════════════════════════════════════════════
+

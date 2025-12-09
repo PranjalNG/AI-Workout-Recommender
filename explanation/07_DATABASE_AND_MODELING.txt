@@ -1,0 +1,426 @@
+═══════════════════════════════════════════════════════════════
+  DATABASE & DATA MODELING EXPLANATION
+═══════════════════════════════════════════════════════════════
+
+OVERVIEW:
+───────────────────────────────────────────────────────────────
+
+This project uses simple file-based storage (JSON files) instead
+of a traditional database. This makes it easier for beginners to
+understand and run the project.
+
+───────────────────────────────────────────────────────────────
+
+WHY JSON FILES INSTEAD OF DATABASE?
+───────────────────────────────────────────────────────────────
+
+✅ Advantages (for beginners):
+  - Easy to understand
+  - No database setup needed
+  - Can view/edit files directly
+  - Simple file format
+  - Good for learning
+
+❌ Limitations:
+  - Not suitable for large scale
+  - Slower than databases
+  - No complex queries
+  - Single server only
+
+For this project, JSON files are perfect because:
+  - It's a learning project
+  - Small amount of data
+  - Simple structure
+  - Easy to modify
+
+───────────────────────────────────────────────────────────────
+
+DATA STORAGE FILES:
+───────────────────────────────────────────────────────────────
+
+1. USERS.JSON
+───────────────────────────────────────────────────────────────
+Location: Created in backend folder or project root
+
+Purpose: Stores user accounts
+
+Structure:
+{
+  "username1": {
+    "username": "username1",
+    "hashed_password": "$2b$12$...",
+    "disabled": false
+  },
+  "username2": {
+    "username": "username2",
+    "hashed_password": "$2b$12$...",
+    "disabled": false
+  }
+}
+
+Fields:
+  - username: Unique identifier
+  - hashed_password: Encrypted password (never plain text!)
+  - disabled: Account status
+
+Security:
+  - Passwords are hashed (not plain text)
+  - Uses bcrypt algorithm
+  - Cannot reverse the hash
+
+───────────────────────────────────────────────────────────────
+
+2. PROFILES.JSON
+───────────────────────────────────────────────────────────────
+Location: Created in backend folder or project root
+
+Purpose: Stores user profile information
+
+Structure:
+{
+  "username1": {
+    "weight": 70.5,
+    "height": 175,
+    "age": 25,
+    "gender": "Male",
+    "goals": ["Weight Loss", "Muscle Gain"],
+    "experience": "Intermediate",
+    "medical_conditions": "None"
+  },
+  "username2": {
+    "weight": 60.0,
+    "height": 165,
+    "age": 22,
+    "gender": "Female",
+    "goals": ["Weight Loss"],
+    "experience": "Beginner",
+    "medical_conditions": null
+  }
+}
+
+Fields:
+  - weight: User's weight in kg
+  - height: User's height in cm
+  - age: User's age
+  - gender: Male/Female/Other
+  - goals: List of fitness goals
+  - experience: Beginner/Intermediate/Advanced
+  - medical_conditions: Any health conditions (optional)
+
+───────────────────────────────────────────────────────────────
+
+HOW DATA IS ACCESSED:
+───────────────────────────────────────────────────────────────
+
+Reading Data:
+  1. Open JSON file
+  2. Parse JSON content
+  3. Return as Python dictionary
+  4. Access specific user/profile
+
+Writing Data:
+  1. Load existing data
+  2. Modify/add new data
+  3. Convert to JSON format
+  4. Write to file
+
+Example Code:
+  # Reading
+  with open("users.json", "r") as f:
+      users = json.load(f)
+  
+  # Writing
+  with open("users.json", "w") as f:
+      json.dump(users, f)
+
+───────────────────────────────────────────────────────────────
+
+DATA MODELS (Pydantic Models):
+───────────────────────────────────────────────────────────────
+
+What are Models?
+  - Define data structure
+  - Validate data
+  - Ensure correct format
+
+UserProfile Model:
+  class UserProfile(BaseModel):
+      weight: Optional[float] = None
+      height: Optional[float] = None
+      age: Optional[int] = None
+      gender: Optional[str] = None
+      goals: Optional[list] = None
+      experience: Optional[str] = None
+      medical_conditions: Optional[str] = None
+
+What this does:
+  - Defines what fields profile has
+  - Ensures data types are correct
+  - Validates input automatically
+
+───────────────────────────────────────────────────────────────
+
+DATA FLOW:
+───────────────────────────────────────────────────────────────
+
+1. User Registration:
+   User input → Validation → Hash password → Save to users.json
+
+2. User Login:
+   User input → Check username → Verify password → Return token
+
+3. Profile Creation:
+   User input → Validate → Save to profiles.json → Link to username
+
+4. Get Recommendations:
+   Load profile → Process data → Generate plan → Return to user
+
+───────────────────────────────────────────────────────────────
+
+IF YOU WANT TO USE A DATABASE (Advanced):
+───────────────────────────────────────────────────────────────
+
+You could replace JSON files with:
+
+1. SQLite (Simple database)
+   - File-based database
+   - No server needed
+   - Easy to use
+   - Good for small projects
+
+2. PostgreSQL (Production database)
+   - Full-featured database
+   - Server-based
+   - Supports complex queries
+   - Good for large projects
+
+3. MongoDB (NoSQL database)
+   - Document-based
+   - Flexible schema
+   - Good for varied data
+
+For this project, JSON files are sufficient and easier to understand!
+
+───────────────────────────────────────────────────────────────
+
+DATA RELATIONSHIPS:
+───────────────────────────────────────────────────────────────
+
+Users → Profiles:
+  - One user = One profile
+  - Linked by username
+  - username is the key
+
+Example:
+  users.json:
+    "john" → user account data
+  
+  profiles.json:
+    "john" → profile data for john
+
+───────────────────────────────────────────────────────────────
+
+EXERCISE DATA:
+───────────────────────────────────────────────────────────────
+
+Exercise categories stored in code (backend/main.py):
+
+EXERCISE_CATEGORIES = {
+    "Upper Body": ["bench", "pushup", ...],
+    "Lower Body": ["squat", "deadlift", ...],
+    "Core": ["plank", "sit_up", ...],
+    "Full Body": ["burpee", ...]
+}
+
+Meal plans stored in code:
+
+INDIAN_MEALS = {
+    "weightLoss": [...],
+    "muscleGain": [...]
+}
+
+Why in code?
+  - Static data (doesn't change)
+  - Faster access
+  - Easy to modify
+  - No file I/O needed
+
+───────────────────────────────────────────────────────────────
+
+SENSOR DATA (MetaMotion):
+───────────────────────────────────────────────────────────────
+
+Location: data/raw/MetaMotion/
+
+What it contains:
+  - CSV files with exercise sensor recordings
+  - Accelerometer data
+  - Gyroscope data
+  - Recorded during actual exercises
+
+File naming:
+  A-bench-heavy_MetaWear_...csv
+  A-squat-medium_MetaWear_...csv
+
+Structure:
+  - timestamp
+  - x, y, z axis values
+  - acceleration/rotation data
+
+Used for:
+  - ML/AI analysis
+  - Exercise form analysis
+  - Not critical for basic app functionality
+
+───────────────────────────────────────────────────────────────
+
+DATA PERSISTENCE:
+───────────────────────────────────────────────────────────────
+
+What is Persistence?
+  - Data survives server restart
+  - Saved to disk (not memory)
+  - Can be retrieved later
+
+In this project:
+  - JSON files = Persistent storage
+  - Data survives restart
+  - Data can be backed up (just copy files)
+
+───────────────────────────────────────────────────────────────
+
+BACKUP & RESTORE:
+───────────────────────────────────────────────────────────────
+
+Backing up data:
+  1. Copy users.json
+  2. Copy profiles.json
+  3. Store in safe location
+
+Restoring data:
+  1. Copy backup files
+  2. Replace existing files
+  3. Restart server
+
+───────────────────────────────────────────────────────────────
+
+DATA SECURITY:
+───────────────────────────────────────────────────────────────
+
+Security measures:
+  ✅ Passwords are hashed (never stored in plain text)
+  ✅ JWT tokens for authentication
+  ✅ Input validation
+  ✅ Error handling
+
+What's NOT secure (for learning):
+  ⚠️ JSON files are plain text (can be read)
+  ⚠️ No encryption for profile data
+  ⚠️ Single server (no replication)
+
+For production:
+  - Use proper database
+  - Encrypt sensitive data
+  - Use environment variables for secrets
+  - Implement proper backup strategy
+
+───────────────────────────────────────────────────────────────
+
+VIEWING DATA:
+───────────────────────────────────────────────────────────────
+
+To view users.json:
+  1. Open file in text editor
+  2. Can see usernames
+  3. Passwords are hashed (unreadable)
+  4. Can edit if needed (be careful!)
+
+To view profiles.json:
+  1. Open file in text editor
+  2. See all user profiles
+  3. Can edit if needed
+
+───────────────────────────────────────────────────────────────
+
+CLEARING DATA:
+───────────────────────────────────────────────────────────────
+
+To reset all data:
+  1. Delete users.json
+  2. Delete profiles.json
+  3. Files will be recreated when needed
+
+To clear specific user:
+  1. Open JSON file
+  2. Remove user entry
+  3. Save file
+
+───────────────────────────────────────────────────────────────
+
+DATA VALIDATION:
+───────────────────────────────────────────────────────────────
+
+What is validation?
+  - Checking data is correct format
+  - Ensuring required fields present
+  - Preventing invalid data
+
+Examples:
+  - Weight must be a number
+  - Age must be positive integer
+  - Email must be valid format
+  - Required fields must be filled
+
+Done by:
+  - Pydantic models
+  - FastAPI automatic validation
+  - Frontend form validation
+
+───────────────────────────────────────────────────────────────
+
+FUTURE IMPROVEMENTS:
+───────────────────────────────────────────────────────────────
+
+If you want to enhance:
+
+1. Add Database:
+   - Replace JSON with SQLite
+   - Better performance
+   - More features
+
+2. Add Data Backup:
+   - Automatic backups
+   - Version history
+   - Recovery options
+
+3. Add Data Analytics:
+   - Track user progress
+   - Statistics
+   - Reports
+
+4. Add Cloud Storage:
+   - Store data in cloud
+   - Access from anywhere
+   - Better scalability
+
+───────────────────────────────────────────────────────────────
+
+QUICK REFERENCE:
+───────────────────────────────────────────────────────────────
+
+Data Files:
+  - users.json → User accounts
+  - profiles.json → User profiles
+
+Data Models:
+  - UserProfile → Profile structure
+  - User → User account structure
+
+Functions:
+  - get_users() → Load users
+  - save_users() → Save users
+  - get_profiles() → Load profiles
+  - save_profiles() → Save profiles
+
+═══════════════════════════════════════════════════════════════
+

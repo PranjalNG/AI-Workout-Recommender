@@ -1,0 +1,159 @@
+═══════════════════════════════════════════════════════════════
+  WORKOUT AI - PROJECT OVERVIEW
+═══════════════════════════════════════════════════════════════
+
+WHAT IS THIS PROJECT?
+───────────────────────────────────────────────────────────────
+
+This is a Fitness Web Application that helps users:
+1. Create personalized workout plans
+2. Get exercise recommendations based on their profile
+3. Browse an exercise library with instructions
+4. Get Indian meal suggestions
+5. Chat with an AI fitness assistant
+6. View weather information
+
+Think of it as your personal fitness trainer in a web application!
+
+───────────────────────────────────────────────────────────────
+
+MAIN FEATURES:
+───────────────────────────────────────────────────────────────
+
+✅ User Registration & Login
+   - Create an account
+   - Login securely
+   - Your data is saved
+
+✅ User Profile
+   - Enter your details: weight, height, age, gender
+   - Set your fitness goals (weight loss, muscle gain, etc.)
+   - Choose experience level (beginner, intermediate, advanced)
+   - Mention any medical conditions
+
+✅ Personalized Workout Plans
+   - Get a 7-day workout plan
+   - Exercises tailored to your profile
+   - Different exercises for each day
+   - Sets, reps, and rest periods included
+
+✅ Exercise Library
+   - Browse exercises by category
+   - View detailed instructions
+   - See proper form guidelines
+   - Tips and safety information
+
+✅ Nutrition Plans
+   - Get Indian meal suggestions
+   - Breakfast, lunch, and dinner plans
+   - Calorie and macro information
+   - Based on your fitness goals
+
+✅ AI Chatbot
+   - Ask fitness questions
+   - Get workout advice
+   - Nutrition tips
+   - Motivation and support
+
+✅ Weather Widget
+   - See current weather
+   - Time information
+   - Helps plan outdoor workouts
+
+───────────────────────────────────────────────────────────────
+
+WHO IS THIS FOR?
+───────────────────────────────────────────────────────────────
+
+👤 Beginners who want to start fitness journey
+👤 People looking for personalized workout plans
+👤 Fitness enthusiasts wanting to try new exercises
+👤 Anyone interested in Indian meal plans for fitness
+👤 Students learning web development
+
+───────────────────────────────────────────────────────────────
+
+HOW DOES IT WORK?
+───────────────────────────────────────────────────────────────
+
+1. You create an account and log in
+2. Fill out your profile (age, weight, goals, etc.)
+3. The app generates a personalized workout plan
+4. You can browse exercises and get meal suggestions
+5. Chat with the AI assistant for help
+6. Track your progress over time
+
+───────────────────────────────────────────────────────────────
+
+PROJECT STRUCTURE (Simple Overview):
+───────────────────────────────────────────────────────────────
+
+Frontend (What You See):
+  - The website interface
+  - Login page, profile page, exercise library
+  - Built with React (a popular web framework)
+
+Backend (The Brain):
+  - Processes your requests
+  - Generates recommendations
+  - Stores your data
+  - Built with FastAPI (Python web framework)
+
+Data:
+  - Your profile information
+  - Exercise database
+  - Meal plans
+  - Stored in JSON files (simple file-based storage)
+
+───────────────────────────────────────────────────────────────
+
+TECHNOLOGY STACK:
+───────────────────────────────────────────────────────────────
+
+Frontend Technologies:
+  - React: For building the user interface
+  - Material-UI: For beautiful design components
+  - TypeScript: For type-safe code
+  - Axios: For making API calls
+
+Backend Technologies:
+  - Python: Programming language
+  - FastAPI: Web framework
+  - JWT: For secure authentication
+  - JSON: For data storage
+
+───────────────────────────────────────────────────────────────
+
+WHAT YOU NEED TO KNOW:
+───────────────────────────────────────────────────────────────
+
+As a beginner, you DON'T need to know everything to run this project!
+Just follow the setup guide and you'll be good to go.
+
+The project is designed to be:
+✅ Easy to understand
+✅ Well-commented
+✅ Beginner-friendly
+✅ Self-explanatory
+
+───────────────────────────────────────────────────────────────
+
+NEXT STEPS:
+───────────────────────────────────────────────────────────────
+
+1. Read: 02_TECHNOLOGIES_USED.txt - Learn about technologies
+2. Read: 03_PROJECT_STRUCTURE.txt - Understand file organization
+3. Read: 04_HOW_TO_RUN.txt - Learn how to start the project
+4. Read: 05_FRONTEND_EXPLANATION.txt - Understand the frontend
+5. Read: 06_BACKEND_EXPLANATION.txt - Understand the backend
+
+───────────────────────────────────────────────────────────────
+
+QUESTIONS?
+───────────────────────────────────────────────────────────────
+
+If you have questions, check the other explanation files.
+They cover everything in detail!
+
+═══════════════════════════════════════════════════════════════
+

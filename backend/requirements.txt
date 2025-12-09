@@ -1,0 +1,21 @@
+numpy
+pandas
+scikit-learn
+tensorflow
+matplotlib
+seaborn
+jupyter
+notebook
+python-dotenv
+pytest
+black
+flake8
+streamlit
+fastapi
+uvicorn
+python-multipart
+pydantic
+passlib[bcrypt]
+python-jose[cryptography]
+requests
+cohere  # Optional: For enhanced AI chatbot (uses rule-based if not installed)

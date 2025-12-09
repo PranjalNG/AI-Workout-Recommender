@@ -1,0 +1,304 @@
+═══════════════════════════════════════════════════════════════
+  PROJECT STRUCTURE EXPLANATION
+═══════════════════════════════════════════════════════════════
+
+OVERVIEW:
+───────────────────────────────────────────────────────────────
+
+This file explains the folder structure and what each file/folder does.
+Understanding this helps you navigate and modify the project.
+
+───────────────────────────────────────────────────────────────
+
+MAIN PROJECT FOLDER:
+───────────────────────────────────────────────────────────────
+
+Workout AI/
+│
+├── 📁 backend/           → Backend server code
+├── 📁 frontend/          → Frontend React application
+├── 📁 src/               → Additional Python modules
+├── 📁 data/              → Data files and sensor data
+├── 📁 notebooks/         → Jupyter notebooks for analysis
+├── 📁 explanation/       → This folder! Documentation
+├── 📁 synopsis/          → Project requirements/documents
+│
+├── 📄 README.md          → Main project documentation
+├── 📄 requirements.txt   → Python dependencies
+├── 📄 run_server.py      → Script to start backend
+│
+├── 📄 activate_venv.bat  → Setup script (Windows)
+├── 📄 start_backend.bat  → Start backend (Windows)
+└── 📄 start_frontend.bat → Start frontend (Windows)
+
+───────────────────────────────────────────────────────────────
+
+BACKEND FOLDER (backend/):
+───────────────────────────────────────────────────────────────
+
+backend/
+│
+├── 📄 main.py              → Main FastAPI application
+│   What it does:
+│   - Defines all API endpoints
+│   - Handles requests from frontend
+│   - Returns responses (JSON data)
+│   - Main server file
+│
+├── 📄 auth.py              → Authentication utilities
+│   What it does:
+│   - User login/logout
+│   - Password hashing
+│   - JWT token creation
+│   - Security functions
+│
+└── 📄 requirements.txt     → Backend dependencies
+    What it contains:
+    - List of Python packages needed
+    - FastAPI, uvicorn, etc.
+
+KEY FILES EXPLANATION:
+
+main.py:
+  - This is the HEART of the backend
+  - All API routes are defined here
+  - Examples:
+    * POST /api/login → Login endpoint
+    * GET /api/profile → Get user profile
+    * GET /api/exercises → Get exercises list
+
+auth.py:
+  - Handles user security
+  - Creates and verifies tokens
+  - Manages user sessions
+
+───────────────────────────────────────────────────────────────
+
+FRONTEND FOLDER (frontend/):
+───────────────────────────────────────────────────────────────
+
+frontend/
+│
+├── 📁 public/              → Static files
+│   ├── index.html          → Main HTML file
+│   └── favicon.ico         → Website icon
+│
+├── 📁 src/                 → React source code
+│   ├── 📁 components/      → React components (pages/parts)
+│   │   ├── Login.tsx       → Login page
+│   │   ├── Signup.tsx      → Sign up page
+│   │   ├── UserProfile.tsx → Profile page
+│   │   ├── ExerciseList.tsx→ Exercise library
+│   │   ├── ExerciseDetail.tsx → Exercise details
+│   │   ├── Recommendations.tsx → Workout recommendations
+│   │   ├── ChatBot.tsx     → AI chatbot
+│   │   └── Navbar.tsx      → Navigation bar
+│   │
+│   ├── 📁 context/         → React context (global state)
+│   │   └── AuthContext.tsx → Authentication state
+│   │
+│   ├── 📁 data/            → Static data
+│   │   └── recommendations.ts → Exercise/meal data
+│   │
+│   ├── 📁 theme/           → Styling components
+│   │
+│   ├── 📄 App.tsx          → Main app component
+│   ├── 📄 index.tsx        → Entry point
+│   └── 📄 App.css          → Global styles
+│
+├── 📄 package.json         → Frontend dependencies
+└── 📄 tsconfig.json        → TypeScript configuration
+
+KEY COMPONENTS EXPLANATION:
+
+components/Login.tsx:
+  - Login page UI
+  - Form for username/password
+  - Sends login request to backend
+
+components/UserProfile.tsx:
+  - Profile form
+  - Collects user information
+  - Saves to backend
+
+components/ExerciseList.tsx:
+  - Shows all exercises
+  - Categories (Upper Body, Lower Body, etc.)
+  - Click to see details
+
+components/Recommendations.tsx:
+  - Shows workout plan
+  - Daily exercises
+  - Meal suggestions
+
+App.tsx:
+  - Main app component
+  - Defines routes
+  - Overall app structure
+
+───────────────────────────────────────────────────────────────
+
+DATA FOLDER (data/):
+───────────────────────────────────────────────────────────────
+
+data/
+│
+├── 📁 raw/                 → Raw sensor data (CSV files)
+│   └── MetaMotion/         → Exercise sensor recordings
+│       - Accelerometer data
+│       - Gyroscope data
+│       - Various exercises
+│
+├── 📁 processed/           → Processed/cleaned data
+├── 📁 external/            → External data sources
+└── 📁 interim/             → Intermediate data
+
+What's in data/raw/MetaMotion/:
+  - CSV files with exercise data
+  - Recorded from sensors during exercises
+  - Used for analysis (not critical for basic use)
+
+───────────────────────────────────────────────────────────────
+
+SRC FOLDER (src/):
+───────────────────────────────────────────────────────────────
+
+src/
+│
+├── 📄 recommender.py       → ML recommendation engine
+│   - Generates workout recommendations
+│   - Uses user profile data
+│   - ML/AI algorithms
+│
+├── 📄 data_processor.py    → Data processing utilities
+│   - Cleans and processes data
+│   - Prepares data for analysis
+│
+├── 📄 api.py               → Alternative API (not currently used)
+└── 📄 app.py               → Alternative app (not currently used)
+
+Note: These files are available for advanced features but not
+required for basic functionality.
+
+───────────────────────────────────────────────────────────────
+
+CONFIGURATION FILES:
+───────────────────────────────────────────────────────────────
+
+package.json (Frontend):
+  - Lists all frontend dependencies
+  - Defines scripts (start, build, test)
+  - Project metadata
+
+requirements.txt (Backend):
+  - Lists all Python packages needed
+  - FastAPI, uvicorn, pydantic, etc.
+
+tsconfig.json:
+  - TypeScript configuration
+  - Compiler settings
+
+.env (Create this file):
+  - Environment variables
+  - API keys (optional)
+  - Secret keys
+
+───────────────────────────────────────────────────────────────
+
+DATA STORAGE FILES (Created at runtime):
+───────────────────────────────────────────────────────────────
+
+These files are created when you run the app:
+
+users.json:
+  - Stores user accounts
+  - Usernames and hashed passwords
+  - Created in project root or backend folder
+
+profiles.json:
+  - Stores user profiles
+  - Weight, height, goals, etc.
+  - Created in project root or backend folder
+
+───────────────────────────────────────────────────────────────
+
+FILE NAMING CONVENTIONS:
+───────────────────────────────────────────────────────────────
+
+.tsx files: React components with TypeScript
+.ts files: TypeScript files (utilities, types)
+.py files: Python files
+.json files: Data/configuration files
+.bat files: Windows batch scripts
+.md files: Markdown documentation
+.txt files: Text documentation
+
+───────────────────────────────────────────────────────────────
+
+HOW FILES WORK TOGETHER:
+───────────────────────────────────────────────────────────────
+
+1. User opens browser
+   → frontend/public/index.html loads
+
+2. React app starts
+   → frontend/src/index.tsx
+   → frontend/src/App.tsx
+
+3. User navigates
+   → frontend/src/components/*.tsx
+
+4. User submits form
+   → Frontend sends request
+   → backend/main.py receives it
+   → Processes data
+   → Saves to JSON file
+   → Returns response
+   → Frontend displays result
+
+───────────────────────────────────────────────────────────────
+
+WHAT TO MODIFY:
+───────────────────────────────────────────────────────────────
+
+To change UI/Design:
+  → Edit files in frontend/src/components/
+
+To change backend logic:
+  → Edit backend/main.py
+
+To add new exercises:
+  → Edit frontend/src/data/recommendations.ts
+  → Or backend/main.py (EXERCISE_CATEGORIES)
+
+To change authentication:
+  → Edit backend/auth.py
+
+───────────────────────────────────────────────────────────────
+
+IMPORTANT FILES FOR BEGINNERS:
+───────────────────────────────────────────────────────────────
+
+Must Understand:
+  1. backend/main.py → How backend works
+  2. frontend/src/App.tsx → How frontend works
+  3. frontend/src/components/*.tsx → Individual pages
+
+Can Ignore for Now:
+  - src/recommender.py (advanced ML)
+  - data/raw/ (sensor data)
+  - notebooks/ (analysis)
+
+───────────────────────────────────────────────────────────────
+
+QUICK REFERENCE:
+───────────────────────────────────────────────────────────────
+
+Backend Entry Point: backend/main.py
+Frontend Entry Point: frontend/src/index.tsx
+Main App: frontend/src/App.tsx
+Auth Logic: backend/auth.py
+Exercise Data: frontend/src/data/recommendations.ts
+
+═══════════════════════════════════════════════════════════════
+

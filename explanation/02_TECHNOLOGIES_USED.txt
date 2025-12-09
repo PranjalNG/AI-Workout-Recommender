@@ -1,0 +1,266 @@
+═══════════════════════════════════════════════════════════════
+  TECHNOLOGIES USED IN THIS PROJECT
+═══════════════════════════════════════════════════════════════
+
+OVERVIEW:
+───────────────────────────────────────────────────────────────
+
+This project uses modern web technologies. Don't worry if you don't
+know them yet - this guide explains everything!
+
+───────────────────────────────────────────────────────────────
+
+FRONTEND TECHNOLOGIES (What Users See):
+───────────────────────────────────────────────────────────────
+
+1. REACT
+   What it is: A JavaScript library for building user interfaces
+   Why we use it: Makes it easy to create interactive web pages
+   Think of it as: Building blocks for web pages
+   
+   Example: Like LEGO blocks, React lets you build reusable components
+   - A button component
+   - A form component
+   - A navigation bar component
+   
+   File extension: .jsx or .tsx
+
+2. TYPESCRIPT
+   What it is: JavaScript with type checking
+   Why we use it: Catches errors before running the code
+   Think of it as: JavaScript with safety features
+   
+   Benefits:
+   - Prevents common errors
+   - Makes code easier to understand
+   - Better code suggestions in editor
+   
+   File extension: .ts or .tsx
+
+3. MATERIAL-UI (MUI)
+   What it is: Pre-built UI components library
+   Why we use it: Beautiful, ready-to-use components
+   Think of it as: Ready-made design elements
+   
+   Examples:
+   - Buttons, cards, forms
+   - Navigation bars
+   - Icons and styling
+   
+   Makes designing easy!
+
+4. REACT ROUTER
+   What it is: Navigation system for React apps
+   Why we use it: Allows different pages/routes
+   Think of it as: Like navigation in a website
+   
+   Examples:
+   - /login -> Login page
+   - /profile -> Profile page
+   - /exercises -> Exercise library
+
+5. AXIOS
+   What it is: Library for making HTTP requests
+   Why we use it: Fetch data from backend
+   Think of it as: Messaging between frontend and backend
+   
+   Example:
+   - Frontend asks: "Get user profile"
+   - Backend responds: "Here's the profile data"
+
+───────────────────────────────────────────────────────────────
+
+BACKEND TECHNOLOGIES (The Server):
+───────────────────────────────────────────────────────────────
+
+1. PYTHON
+   What it is: Programming language
+   Why we use it: Easy to learn, powerful, widely used
+   Think of it as: The language the server speaks
+   
+   Popular for:
+   - Web development
+   - Data processing
+   - Machine learning
+   
+   Version used: Python 3.8 or higher
+
+2. FASTAPI
+   What it is: Modern Python web framework
+   Why we use it: Fast, easy to use, automatic documentation
+   Think of it as: The skeleton of our backend
+   
+   Features:
+   - Creates REST APIs
+   - Automatic API documentation
+   - Type validation
+   - Fast performance
+   
+   File: backend/main.py
+
+3. UVICORN
+   What it is: ASGI server
+   Why we use it: Runs the FastAPI application
+   Think of it as: The engine that runs the server
+   
+   What it does:
+   - Starts the backend server
+   - Handles requests
+   - Manages connections
+
+4. JWT (JSON Web Tokens)
+   What it is: Secure authentication method
+   Why we use it: Keeps users logged in securely
+   Think of it as: A secure ID card for users
+   
+   How it works:
+   - User logs in
+   - Gets a token (like a ticket)
+   - Uses token to access protected pages
+
+5. PYDANTIC
+   What it is: Data validation library
+   Why we use it: Validates and parses data
+   Think of it as: A data checker
+   
+   Example:
+   - Ensures email is valid format
+   - Checks age is a number
+   - Validates required fields
+
+───────────────────────────────────────────────────────────────
+
+DATABASE & DATA STORAGE:
+───────────────────────────────────────────────────────────────
+
+1. JSON FILES
+   What it is: Simple file-based storage
+   Why we use it: Easy for beginners, no database setup needed
+   Think of it as: Text files storing data
+   
+   Files:
+   - users.json: Stores user accounts
+   - profiles.json: Stores user profiles
+   
+   Format: Simple key-value pairs
+   
+   Example:
+   {
+     "username": "john",
+     "password": "hashed_password",
+     "profile": {...}
+   }
+
+2. WHY NOT A DATABASE?
+   - This is a beginner-friendly project
+   - JSON files are easier to understand
+   - No database installation needed
+   - Simple file-based storage works fine for this project
+   
+   Note: For production apps, databases like PostgreSQL or MongoDB
+   would be used, but for learning, JSON files are perfect!
+
+───────────────────────────────────────────────────────────────
+
+TOOLS & UTILITIES:
+───────────────────────────────────────────────────────────────
+
+1. NPM (Node Package Manager)
+   What it is: Package manager for JavaScript
+   Why we use it: Installs frontend dependencies
+   Think of it as: App store for JavaScript libraries
+   
+   Command: npm install
+
+2. PIP (Python Package Installer)
+   What it is: Package manager for Python
+   Why we use it: Installs backend dependencies
+   Think of it as: App store for Python libraries
+   
+   Command: pip install
+
+3. GIT
+   What it is: Version control system
+   Why we use it: Tracks code changes
+   Think of it as: A save system for your code
+
+───────────────────────────────────────────────────────────────
+
+DEPENDENCIES (External Libraries):
+───────────────────────────────────────────────────────────────
+
+Frontend Dependencies (package.json):
+  - react: Core React library
+  - react-dom: React for web
+  - @mui/material: UI components
+  - axios: HTTP client
+  - react-router-dom: Navigation
+  - recharts: Charts and graphs
+
+Backend Dependencies (requirements.txt):
+  - fastapi: Web framework
+  - uvicorn: Server
+  - pydantic: Data validation
+  - python-jose: JWT handling
+  - passlib: Password hashing
+  - python-multipart: Form handling
+  - requests: HTTP requests
+
+───────────────────────────────────────────────────────────────
+
+HOW TECHNOLOGIES WORK TOGETHER:
+───────────────────────────────────────────────────────────────
+
+1. User opens browser → React frontend loads
+2. User fills form → React sends data via Axios
+3. Request reaches → FastAPI backend
+4. Backend processes → Python code runs
+5. Data stored → JSON file updated
+6. Response sent → Back to React frontend
+7. UI updates → User sees result
+
+It's like a conversation:
+Frontend: "Here's user's profile data"
+Backend: "Got it! Saved. Here's the workout plan"
+Frontend: "Thanks! Showing it to the user now"
+
+───────────────────────────────────────────────────────────────
+
+LEARNING PATH (If you want to learn):
+───────────────────────────────────────────────────────────────
+
+For Frontend:
+  1. HTML & CSS basics
+  2. JavaScript fundamentals
+  3. React basics
+  4. TypeScript basics
+
+For Backend:
+  1. Python basics
+  2. Web concepts (HTTP, APIs)
+  3. FastAPI basics
+  4. Database concepts
+
+───────────────────────────────────────────────────────────────
+
+DO I NEED TO KNOW ALL THIS?
+───────────────────────────────────────────────────────────────
+
+NO! You can run this project without knowing everything.
+Just follow the setup guide and you're good to go!
+
+However, if you want to modify or understand the code better,
+these technologies are what you'll be working with.
+
+───────────────────────────────────────────────────────────────
+
+WHERE TO LEARN MORE:
+───────────────────────────────────────────────────────────────
+
+React: https://react.dev/learn
+Python: https://www.python.org/about/gettingstarted/
+FastAPI: https://fastapi.tiangolo.com/tutorial/
+TypeScript: https://www.typescriptlang.org/docs/
+
+═══════════════════════════════════════════════════════════════
+

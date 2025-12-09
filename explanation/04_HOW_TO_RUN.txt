@@ -1,0 +1,374 @@
+═══════════════════════════════════════════════════════════════
+  COMPLETE GUIDE: HOW TO RUN THE PROJECT
+═══════════════════════════════════════════════════════════════
+
+PREREQUISITES (What You Need):
+───────────────────────────────────────────────────────────────
+
+Before starting, make sure you have:
+
+✅ Python 3.8 or higher installed
+   - Check: Open Command Prompt, type "python --version"
+   - If not installed: Download from python.org
+
+✅ Node.js 14 or higher installed
+   - Check: Open Command Prompt, type "node --version"
+   - If not installed: Download from nodejs.org
+
+✅ npm (comes with Node.js)
+   - Check: Type "npm --version"
+
+───────────────────────────────────────────────────────────────
+
+METHOD 1: USING BATCH FILES (EASIEST - Recommended for Beginners)
+───────────────────────────────────────────────────────────────
+
+This is the SIMPLEST way! Just double-click files.
+
+STEP 1: Setup (First Time Only)
+───────────────────────────────────────────────────────────────
+1. Go to project folder
+2. Find file: "activate_venv.bat"
+3. Double-click it
+4. Wait for setup to complete
+5. You'll see "Setup complete!" message
+6. You can close this window after setup
+
+What this does:
+  - Creates virtual environment (isolated Python environment)
+  - Installs all Python packages needed
+  - Prepares everything for backend
+
+STEP 2: Start Backend Server
+───────────────────────────────────────────────────────────────
+1. Find file: "start_backend.bat"
+2. Double-click it
+3. A command window will open
+4. Wait for this message:
+   "INFO:     Uvicorn running on http://127.0.0.1:8000"
+5. ⚠️ KEEP THIS WINDOW OPEN! Don't close it!
+6. This is your backend server running
+
+What this does:
+  - Starts the backend server
+  - Backend listens on port 8000
+  - Processes requests from frontend
+
+How to verify backend is running:
+  - Open browser
+  - Go to: http://localhost:8000/docs
+  - You should see FastAPI documentation page
+  - If you see this, backend is running! ✅
+
+STEP 3: Start Frontend (In a NEW Window)
+───────────────────────────────────────────────────────────────
+1. Find file: "start_frontend.bat"
+2. Double-click it
+3. A NEW command window will open
+4. Wait for "Compiled successfully!"
+5. Browser will open automatically at http://localhost:3000
+6. ⚠️ KEEP THIS WINDOW OPEN TOO! Don't close it!
+
+What this does:
+  - Installs frontend packages (first time only)
+  - Starts frontend development server
+  - Opens the web application in browser
+
+STEP 4: Use the Application
+───────────────────────────────────────────────────────────────
+1. Browser should be open at http://localhost:3000
+2. You'll see the Workout AI homepage
+3. Sign up for a new account
+4. Complete your profile
+5. Get workout recommendations!
+6. Browse exercises
+7. Chat with AI assistant
+
+───────────────────────────────────────────────────────────────
+
+METHOD 2: MANUAL SETUP (If Batch Files Don't Work)
+───────────────────────────────────────────────────────────────
+
+STEP 1: Open Command Prompt
+───────────────────────────────────────────────────────────────
+1. Press Windows Key + R
+2. Type "cmd" and press Enter
+3. Command Prompt opens
+
+STEP 2: Navigate to Project Folder
+───────────────────────────────────────────────────────────────
+Type this command (adjust path if needed):
+
+cd "C:\Users\Pranjal Nath Goswami\Desktop\PBL\Workout AI"
+
+Press Enter
+
+STEP 3: Create Virtual Environment
+───────────────────────────────────────────────────────────────
+Type these commands one by one:
+
+python -m venv venv
+
+Wait for it to complete...
+
+STEP 4: Activate Virtual Environment
+───────────────────────────────────────────────────────────────
+Type:
+
+venv\Scripts\activate.bat
+
+You should see "(venv)" at the start of your command prompt.
+This means virtual environment is activated!
+
+STEP 5: Install Backend Dependencies
+───────────────────────────────────────────────────────────────
+Type:
+
+pip install -r backend/requirements.txt
+
+Wait for installation to complete...
+This may take a few minutes.
+
+STEP 6: Start Backend Server
+───────────────────────────────────────────────────────────────
+Type:
+
+python run_server.py
+
+You should see:
+"INFO:     Uvicorn running on http://127.0.0.1:8000"
+
+⚠️ KEEP THIS WINDOW OPEN! This is your backend running.
+
+STEP 7: Open a NEW Command Prompt
+───────────────────────────────────────────────────────────────
+1. Open another Command Prompt window
+2. Navigate to frontend folder:
+
+cd "C:\Users\Pranjal Nath Goswami\Desktop\PBL\Workout AI\frontend"
+
+STEP 8: Install Frontend Dependencies
+───────────────────────────────────────────────────────────────
+Type:
+
+npm install
+
+Wait for installation to complete...
+This may take a few minutes.
+
+STEP 9: Start Frontend Server
+───────────────────────────────────────────────────────────────
+Type:
+
+npm start
+
+Browser will open automatically at http://localhost:3000
+
+⚠️ KEEP THIS WINDOW OPEN TOO!
+
+───────────────────────────────────────────────────────────────
+
+VERIFICATION (Make Sure Everything Works):
+───────────────────────────────────────────────────────────────
+
+✅ Check Backend:
+   - Open browser
+   - Go to: http://localhost:8000/docs
+   - Should see FastAPI documentation page
+   - If yes, backend is working!
+
+✅ Check Frontend:
+   - Browser should be at: http://localhost:3000
+   - Should see Workout AI homepage
+   - If yes, frontend is working!
+
+✅ Test the App:
+   - Try to sign up
+   - Create an account
+   - Fill profile
+   - Get recommendations
+   - If all works, everything is perfect!
+
+───────────────────────────────────────────────────────────────
+
+IMPORTANT NOTES:
+───────────────────────────────────────────────────────────────
+
+⚠️ Keep Both Windows Open:
+   - Backend terminal window must stay open
+   - Frontend terminal window must stay open
+   - Closing them stops the servers
+
+⚠️ Backend Must Run First:
+   - Always start backend before frontend
+   - Frontend needs backend to function properly
+
+⚠️ Ports Must Be Free:
+   - Port 8000: Used by backend
+   - Port 3000: Used by frontend
+   - If ports are busy, close other programs using them
+
+───────────────────────────────────────────────────────────────
+
+COMMON ERRORS & FIXES:
+───────────────────────────────────────────────────────────────
+
+ERROR: "python is not recognized"
+FIX: 
+  - Python not installed or not in PATH
+  - Install Python from python.org
+  - Or try using "py" instead of "python"
+
+ERROR: "node is not recognized"
+FIX:
+  - Node.js not installed
+  - Download and install from nodejs.org
+
+ERROR: "venv is not recognized"
+FIX:
+  - Virtual environment not created
+  - Run: python -m venv venv
+
+ERROR: "Port 8000 already in use"
+FIX:
+  - Something else is using port 8000
+  - Close other programs
+  - Or restart computer
+
+ERROR: "Port 3000 already in use"
+FIX:
+  - React will ask to use different port
+  - Press 'Y' to accept
+
+ERROR: "Failed to load exercises"
+FIX:
+  - Backend is not running
+  - Start backend server first
+  - Verify: http://localhost:8000/docs works
+
+───────────────────────────────────────────────────────────────
+
+HOW TO STOP THE SERVERS:
+───────────────────────────────────────────────────────────────
+
+To stop backend:
+  - Go to backend terminal window
+  - Press CTRL + C
+  - Confirm if asked
+
+To stop frontend:
+  - Go to frontend terminal window
+  - Press CTRL + C
+  - Confirm if asked
+
+───────────────────────────────────────────────────────────────
+
+QUICK COMMANDS REFERENCE:
+───────────────────────────────────────────────────────────────
+
+Backend Commands:
+  cd "Workout AI"
+  venv\Scripts\activate.bat
+  pip install -r backend/requirements.txt
+  python run_server.py
+
+Frontend Commands:
+  cd "Workout AI\frontend"
+  npm install
+  npm start
+
+───────────────────────────────────────────────────────────────
+
+VISUAL GUIDE:
+───────────────────────────────────────────────────────────────
+
+Window 1 (Backend):
+┌─────────────────────────────┐
+│ (venv) C:\...\Workout AI>   │
+│ python run_server.py        │
+│ INFO: Uvicorn running...    │
+│                             │
+│ [Keep this window open!]    │
+└─────────────────────────────┘
+
+Window 2 (Frontend):
+┌─────────────────────────────┐
+│ C:\...\frontend>            │
+│ npm start                   │
+│ Compiled successfully!      │
+│ Local: http://localhost:3000│
+│                             │
+│ [Keep this window open!]    │
+└─────────────────────────────┘
+
+Browser:
+┌─────────────────────────────┐
+│ http://localhost:3000       │
+│                             │
+│ [Workout AI Homepage]       │
+│                             │
+│ ✅ App is running!          │
+└─────────────────────────────┘
+
+───────────────────────────────────────────────────────────────
+
+TROUBLESHOOTING TIPS:
+───────────────────────────────────────────────────────────────
+
+1. Always check if both servers are running
+2. Check browser console (F12) for errors
+3. Verify backend at http://localhost:8000/docs
+4. Verify frontend at http://localhost:3000
+5. Check terminal windows for error messages
+6. Make sure virtual environment is activated
+7. Make sure dependencies are installed
+
+───────────────────────────────────────────────────────────────
+
+NEXT STEPS AFTER RUNNING:
+───────────────────────────────────────────────────────────────
+
+Once the app is running:
+
+1. Create an account
+2. Complete your profile
+3. Explore the exercise library
+4. Get workout recommendations
+5. Try the AI chatbot
+6. Check out meal plans
+
+───────────────────────────────────────────────────────────────
+
+NEED HELP?
+───────────────────────────────────────────────────────────────
+
+If something doesn't work:
+
+1. Read error messages carefully
+2. Check the troubleshooting section above
+3. Verify prerequisites are installed
+4. Make sure both servers are running
+5. Check other explanation files in this folder
+
+───────────────────────────────────────────────────────────────
+
+SUMMARY:
+───────────────────────────────────────────────────────────────
+
+EASIEST WAY:
+  1. Double-click: activate_venv.bat (first time)
+  2. Double-click: start_backend.bat
+  3. Double-click: start_frontend.bat
+  4. Use the app!
+
+MANUAL WAY:
+  1. Open Command Prompt
+  2. Create and activate virtual environment
+  3. Install dependencies
+  4. Start backend: python run_server.py
+  5. Start frontend: npm start (in frontend folder)
+
+That's it! You're ready to go! 🚀
+
+═══════════════════════════════════════════════════════════════
+
